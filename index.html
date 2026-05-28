@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Client UI Layer</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #f4f6f9;
+      margin: 0;
+    }
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      text-align: center;
+      max-width: 400px;
+      width: 100%;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { background-color: #0056b3; }
+    pre {
+      background: #222;
+      color: #00ff66;
+      padding: 15px;
+      border-radius: 5px;
+      text-align: left;
+      font-size: 13px;
+      overflow-x: auto;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h2>Frontend Client UI</h2>
+    <p>Click below to fetch real-time state from the backend logic layer.</p>
+    <button id="fetch-btn">Request Server Status</button>
+    
+    <div id="display-zone" style="display: none;">
+      <h4>Response Payload Received:</h4>
+      <pre><code id="json-output"></code></pre>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('fetch-btn').addEventListener('click', async () => {
+      const displayZone = document.getElementById('display-zone');
+      const jsonOutput = document.getElementById('json-output');
+
+      try {
+        // Asynchronous client-to-server HTTP request channel loop
+        const response = await fetch('http://localhost:5000/api/status');
+        const data = await response.json();
+
+        // Inject data structure straight into the UI layout view
+        jsonOutput.textContent = JSON.stringify(data, null, 2);
+        displayZone.style.display = 'block';
+      } catch (error) {
+        jsonOutput.textContent = `Connection Error: Is the backend server running?`;
+        displayZone.style.display = 'block';
+        jsonOutput.style.color = '#ff3333';
+      }
+    });
+  </script>
+</body>
+</html>
